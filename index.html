@@ -590,7 +590,7 @@ const CLASIFICAN_KEY = {'GRUPO A':'CLASIFICAN_HOMBRES','GRUPO B':'CLASIFICAN_HOM
    automática no sabe armar), poniendo SI en esta fila de CONFIG se apaga la propuesta
    automática de esa serie: los cruces se arman a mano y se ven en "Fases finales en
    juego", no en la tarjeta "Llave" (que mostraría algo que no es lo que se jugó).      */
-const LLAVE_MANUAL_KEY = {'DAMAS NIVEL MEDIO':'LLAVE_MANUAL_DAMAS','FAMILIAR VARONES':'LLAVE_MANUAL_FAMILIAR'};
+const LLAVE_MANUAL_KEY = {'H':'LLAVE_MANUAL_HOMBRES','D':'LLAVE_MANUAL_DAMAS','F':'LLAVE_MANUAL_FAMILIAR'};
 const clasN = c => {
   const key=CLASIFICAN_KEY[c];
   const raw = (key&&S.cfg[key]!==undefined&&S.cfg[key]!=='') ? S.cfg[key] : S.cfg.CLASIFICAN_POR_GRUPO;
@@ -1709,7 +1709,7 @@ function tieLlave(s,etq,track){
    columna si todavía no clasifica una cantidad pareja y toca jugar muerte súbita). */
 function cardLlave(track,titulo){
   const t0=trackDe(track);
-  const manualKey = t0.cats.length===1 ? LLAVE_MANUAL_KEY[t0.cats[0]] : null;
+  const manualKey = LLAVE_MANUAL_KEY[track];
   if(manualKey && up(S.cfg[manualKey]||'')==='SI'){
     return '<div class="card" style="margin-bottom:14px"><h2>Llave · '+esc(titulo)+
       ' <span class="sub">se arma a mano</span>'+botonAyuda('apLlave'+track)+'</h2>'+
@@ -1763,7 +1763,7 @@ function cardEliminatorias(){
   const filas=[];
   TRACKS.forEach(t=>{
     const track=t.id;
-    const manualKey = t.cats.length===1 ? LLAVE_MANUAL_KEY[t.cats[0]] : null;
+    const manualKey = LLAVE_MANUAL_KEY[track];
     if(manualKey && up(S.cfg[manualKey]||'')==='SI') return;
     const hay=S.partidos.some(p=>p.fase!=='GRUPOS'&&esDeTrack(p,track))||
               S.borrador.some(p=>p.fase!=='GRUPOS'&&esDeTrack(p,track));
