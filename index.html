@@ -2093,6 +2093,8 @@ function enlazar(){
       $('#nLocal').scrollIntoView({behavior:'smooth',block:'center'}); toast('Cargado: '+corto(td.dataset.a)+' vs '+corto(td.dataset.b)); }
   });
   const add=$('#btnAdd'); if(add) add.onclick=agregarPartido;
+  const nCat=$('#nCat'); if(nCat) nCat.onchange=refrescarEquiposForm;
+  const nFase=$('#nFase'); if(nFase) nFase.onchange=refrescarEquiposForm;
   const gen=$('#btnGenJ'); if(gen) gen.onclick=generarJornada;
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
     S.borrador.splice(+b.dataset.del,1); guardarBorrador(); render(); });
